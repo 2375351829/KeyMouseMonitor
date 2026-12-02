@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+dist-electron/
+release/
+out/
+
+# 运行时数据（SQLite、配置、日志、导出、布局）
+data/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.tsbuildinfo
+
+# 误生成的保留设备名文件（Windows）
+nul
+nul.map
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

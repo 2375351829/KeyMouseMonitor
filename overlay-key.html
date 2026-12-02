@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>按键气泡</title>
+    <style>
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        pointer-events: none;
+        font-family: 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+        user-select: none;
+      }
+      #stack {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        display: flex;
+        flex-wrap: wrap-reverse;
+        justify-content: flex-end;
+        gap: 6px;
+        max-width: 390px;
+      }
+      .bubble {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 10px;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #f8fafc;
+        font-size: 13px;
+        font-weight: 600;
+        background: rgba(22, 26, 34, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(10px);
+        animation: pop 0.16s ease-out;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .bubble.hide {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.92);
+      }
+      .bubble.combo {
+        background: rgba(34, 118, 92, 0.88);
+        border-color: rgba(120, 255, 210, 0.35);
+      }
+      #hint {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        padding: 8px 14px;
+        border-radius: 8px;
+        color: #e8fff6;
+        font-size: 12px;
+        background: rgba(18, 24, 22, 0.82);
+        border: 1px dashed rgba(120, 255, 210, 0.5);
+        opacity: 0;
+        transition: opacity 0.2s;
+        white-space: nowrap;
+      }
+      body.edit #hint { opacity: 1; }
+      body.edit { -webkit-app-region: drag; pointer-events: auto; }
+      @keyframes pop {
+        from { opacity: 0; transform: scale(0.7); }
+        to { opacity: 1; transform: scale(1); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hint">拖动此区域调整悬浮窗位置，12 秒后自动完成</div>
+    <div id="stack"></div>
+    <script>
+      const stack = document.getElementById('stack');
+      const kmm = window.kmm;
+
+      function addBubble(label, combo) {
+        const el = document.createElement('div');
+        el.className = 'bubble' + (combo ? ' combo' : '');
+        el.textContent = label;
+        stack.appendChild(el);
+        while (stack.children.length > 10) stack.removeChild(stack.firstChild);
+        setTimeout(() => el.classList.add('hide'), 900);
+        setTimeout(() => el.remove(), 1400);
+      }
+
+      if (kmm) {
+        kmm.on('overlay-key', (data) => {
+          const label = String(data?.label || '');
+          if (!label) return;
+          addBubble(label, label.includes('Ctrl') || label.includes('Alt') || label.includes('Shift') || label.includes('Win'));
+        });
+        kmm.on('overlay-edit', (data) => {
+          document.body.classList.toggle('edit', !!data?.enabled);
+          if (!data?.enabled) document.body.style.webkitAppRegion = 'none';
+        });
+      } else {
+        setTimeout(() => addBubble('Ctrl', true), 400);
+        setTimeout(() => addBubble('A', false), 800);
+      }
+    </script>
+  </body>
+</html>

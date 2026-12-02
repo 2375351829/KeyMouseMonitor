@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'self' ws://localhost:* http://localhost:*" />
+    <title>键鼠监控</title>
+    <script src="/theme-boot.js"></script>
+    <style>
+      html, body, #root { height: 100%; margin: 0; background: #f5f6f8; }
+      html[data-mode='dark'], html[data-mode='dark'] body { background: #151516; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

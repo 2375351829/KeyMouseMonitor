@@ -1,0 +1,306 @@
+// =============================================================
+// 报告页：主文档 + 归档侧栏 + AI 深度建议
+// 说明：pages.scss 中的 .report-layout / .md-preview 等旧样式保留用于过渡，
+//       本文件仅新增报告页的新结构类，不覆盖旧类。
+// =============================================================
+
+.report-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) 320px;
+  gap: 14px;
+  align-items: start;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.report-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+// ---------------- 报告正文区 ----------------
+.report-doc {
+  max-height: calc(100vh - 330px);
+  overflow: auto;
+  padding-right: 4px;
+
+  @media (max-width: 1080px) {
+    max-height: none;
+  }
+}
+
+// ---------------- Markdown 排版 ----------------
+.md-report {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  user-select: text;
+  word-break: break-word;
+
+  .md-h1 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+
+  .md-h2 {
+    margin: 18px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--divider);
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+
+  .md-h3,
+  .md-h4 {
+    margin: 12px 0 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .md-inline-code {
+    padding: 1px 5px;
+    font-size: 12px;
+    font-family: 'Cascadia Mono', Consolas, monospace;
+    color: var(--text-primary);
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+  }
+
+  .md-table {
+    width: 100%;
+    margin: 0 0 12px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+
+    th,
+    td {
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+
+    td:last-child {
+      white-space: nowrap;
+    }
+  }
+
+  .md-list {
+    margin: 0 0 10px;
+    padding-left: 20px;
+
+    li {
+      margin: 3px 0;
+    }
+  }
+
+  .md-quote {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    background: var(--input-bg);
+    color: var(--text-tertiary);
+    font-size: 12px;
+  }
+
+  .md-hr {
+    margin: 14px 0;
+    border: none;
+    border-top: 1px solid var(--divider);
+  }
+
+  .md-code {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    overflow: auto;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Cascadia Mono', Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+// ---------------- 报告归档 ----------------
+.report-archive-toolbar {
+  margin-bottom: 0;
+
+  .segmented {
+    display: flex;
+    width: 100%;
+
+    button {
+      flex: 1 1 0;
+      padding: 5px 6px;
+      white-space: nowrap;
+    }
+  }
+}
+
+.report-archive-hint {
+  margin: 4px 0 8px;
+  color: var(--text-tertiary);
+  font-size: 10.5px;
+}
+
+.report-archive {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 340px;
+  overflow: auto;
+}
+
+.report-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--row-hover);
+    color: var(--text-primary);
+  }
+
+  &.active {
+    border-color: rgba(var(--primary-rgb), 0.24);
+    background: rgba(var(--primary-rgb), 0.1);
+    color: var(--text-primary);
+  }
+}
+
+.report-history-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.report-history-date {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-type-chip {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: 999px;
+  background: rgba(var(--primary-rgb), 0.12);
+  color: var(--accent-text);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.report-history-time {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------------- AI 深度建议 ----------------
+.report-ai-kv-title {
+  margin: 0 0 6px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.report-ai-kv {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 4px 10px;
+  max-height: 180px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--input-bg);
+  font-size: 11.5px;
+  line-height: 1.7;
+  user-select: text;
+
+  dt {
+    color: var(--text-tertiary);
+    text-align: right;
+    word-break: break-all;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+}
+
+.report-ai-summary {
+  max-height: 180px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--input-bg);
+  color: var(--text-tertiary);
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.report-ai-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.report-empty {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1.7;
+}

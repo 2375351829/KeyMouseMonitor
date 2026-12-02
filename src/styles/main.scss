@@ -1,0 +1,631 @@
+// =============================================================
+// 键鼠监控 — WeFlow 设计令牌（移植自 WeFlow 5.1.0 src/styles/main.scss）
+// 浅色（白色为主）为默认，暗色通过 [data-mode="dark"] 切换
+// 强调色沿用 WeFlow 的 ChatGPT 绿，语义色按本应用扩展
+// =============================================================
+
+// ---------------- 浅色主题（默认） ----------------
+:root {
+  --primary: #10a37f;
+  --primary-rgb: 16, 163, 127;
+  --primary-hover: #0e8f6f;
+  // 白字主按钮专用：与 #fff 对比度 ≥ 4.5:1
+  --primary-strong: #0b7a5f;
+  --primary-light: rgba(16, 163, 127, 0.12);
+  --primary-gradient: linear-gradient(135deg, #10a37f 0%, #1ab893 100%);
+
+  --danger: #dc2626;
+  --danger-rgb: 220, 38, 38;
+  --warning: #d97706;
+  --overlay-bg: rgba(15, 23, 42, 0.28);
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f5;
+  --bg-secondary-solid: #f4f4f5;
+  --bg-tertiary: #ececef;
+  --bg-hover: #eeeef1;
+  --bg-sidebar: #f7f7f8;
+  --bg-gradient: linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%);
+
+  --text-primary: #17171a;
+  --text-secondary: #4f4f58;
+  --text-tertiary: #6b6b76;
+
+  --border-color: rgba(0, 0, 0, 0.09);
+  --border-radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+
+  --card-bg: #ffffff;
+  --card-inner-bg: #fafafb;
+  --on-primary: #ffffff;
+
+  --sidebar-width: 208px;
+
+  // 液态玻璃（本应用在 WPF WebView2 内实现，用 CSS 玻璃层替代 Electron 原生玻璃）
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(0, 0, 0, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-blur: 18px;
+
+  // 骨架与表面
+  --app-bg: #f5f6f8;
+  --app-border: rgba(0, 0, 0, 0.08);
+  --content-bg: radial-gradient(circle at 30% 0%, #ffffff 0%, #f5f6f8 62%);
+  --sidebar-bg: rgba(247, 247, 248, 0.86);
+  --modal-bg: rgba(255, 255, 255, 0.98);
+  --toast-bg: rgba(255, 255, 255, 0.98);
+  --input-bg: rgba(0, 0, 0, 0.035);
+  --input-bg-focus: rgba(0, 0, 0, 0.05);
+  --seg-bg: rgba(0, 0, 0, 0.045);
+  --divider: rgba(0, 0, 0, 0.06);
+  --row-hover: rgba(0, 0, 0, 0.035);
+  --nav-hover: rgba(0, 0, 0, 0.05);
+  --board-bg: rgba(0, 0, 0, 0.04);
+  --board-border: rgba(0, 0, 0, 0.06);
+  --keycap-bg: #ffffff;
+  --keycap-text: rgba(30, 35, 42, 0.75);
+  --keycap-count: rgba(0, 0, 0, 0.58);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 26px rgba(15, 23, 42, 0.07);
+  --modal-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
+
+  // 语义文字色（浅色下用深色强调，保证对比度）
+  --accent-text: #0b7a5e;
+  --info-text: #14639c;
+  --warn-text: #8a5a00;
+  --danger-text: #c62828;
+  --ambient-a: rgba(16, 163, 127, 0.1);
+  --ambient-b: rgba(76, 194, 255, 0.09);
+
+  // 语义状态色（浅色用深色系，可压在 12% 同色底上）
+  --status-lock: #b3261e;
+  --status-unlock: #0b7a5f;
+  --status-boot: #1a5fb4;
+  --status-shutdown: #4a4a55;
+  --status-sleep: #6448c8;
+  --status-resume: #0f766e;
+
+  // 警示提示底 / 边框
+  --warning-bg: rgba(217, 119, 6, 0.08);
+  --warning-border: rgba(217, 119, 6, 0.24);
+
+  // 键盘焦点环
+  --focus-ring: rgba(16, 163, 127, 0.55);
+
+  // 图表配色
+  --chart-primary: #10a37f;
+  --chart-blue: #2f8fed;
+  --chart-purple: #7c6cf0;
+  --chart-orange: #d98a00;
+  --chart-grid: rgba(0, 0, 0, 0.07);
+  --chart-axis: rgba(0, 0, 0, 0.62);
+  --chart-line: rgba(0, 0, 0, 0.12);
+  --chart-pointer: rgba(0, 0, 0, 0.2);
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.98);
+  --chart-tooltip-border: rgba(0, 0, 0, 0.1);
+  --chart-tooltip-text: #17171a;
+  // 图表面积填充（低透明，替代页面里的硬编码 rgba）
+  --chart-area-blue: rgba(47, 143, 237, 0.14);
+  --chart-area-purple: rgba(124, 108, 240, 0.13);
+  --chart-area-primary: rgba(16, 163, 127, 0.12);
+}
+
+// ---------------- 暗色主题 ----------------
+:root[data-mode='dark'] {
+  --primary: #10a37f;
+  --primary-rgb: 16, 163, 127;
+  --primary-hover: #1ab893;
+  // 白字主按钮专用：与 #fff 对比度 ≥ 4.5:1（原 #0e8f6f 实测约 4.06:1）
+  --primary-strong: #0c7f62;
+  --primary-light: rgba(16, 163, 127, 0.15);
+  --primary-gradient: linear-gradient(135deg, #10a37f 0%, #1ab893 100%);
+
+  --danger: #f87171;
+  --danger-rgb: 248, 113, 113;
+  --warning: #fbbf24;
+  --overlay-bg: rgba(0, 0, 0, 0.55);
+
+  --bg-primary: #212121;
+  --bg-secondary: #2f2f2f;
+  --bg-secondary-solid: #2f2f2f;
+  --bg-tertiary: #383838;
+  --bg-hover: #383838;
+  --bg-sidebar: #171717;
+  --bg-gradient: linear-gradient(180deg, #212121 0%, #1a1a1a 100%);
+
+  --text-primary: #ececec;
+  --text-secondary: #c3c3c3;
+  --text-tertiary: #9a9a9a;
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  --card-bg: #2f2f2f;
+  --card-inner-bg: #353535;
+  --on-primary: #ffffff;
+
+  // 液态玻璃
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.085);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-blur: 18px;
+
+  // 骨架与表面
+  --app-bg: #151516;
+  --app-border: rgba(255, 255, 255, 0.06);
+  --content-bg: radial-gradient(circle at 30% 0%, #1d1d1f 0%, #151516 62%);
+  --sidebar-bg: rgba(23, 23, 23, 0.72);
+  --modal-bg: rgba(38, 38, 40, 0.96);
+  --toast-bg: rgba(38, 38, 40, 0.96);
+  --input-bg: rgba(0, 0, 0, 0.22);
+  --input-bg-focus: rgba(0, 0, 0, 0.3);
+  --seg-bg: rgba(0, 0, 0, 0.25);
+  --divider: rgba(255, 255, 255, 0.045);
+  --row-hover: rgba(255, 255, 255, 0.04);
+  --nav-hover: rgba(255, 255, 255, 0.05);
+  --board-bg: rgba(0, 0, 0, 0.18);
+  --board-border: rgba(255, 255, 255, 0.05);
+  --keycap-bg: rgba(255, 255, 255, 0.05);
+  --keycap-text: rgba(242, 255, 255, 0.82);
+  --keycap-count: rgba(255, 255, 255, 0.55);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 26px rgba(0, 0, 0, 0.22);
+  --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+
+  // 语义文字色
+  --accent-text: #9ff5d8;
+  --info-text: #b9e6ff;
+  --warn-text: #ffe0b0;
+  --danger-text: #fca5a5;
+  --ambient-a: rgba(16, 163, 127, 0.16);
+  --ambient-b: rgba(76, 194, 255, 0.1);
+
+  // 语义状态色（暗色用亮色系）
+  --status-lock: #ff8a80;
+  --status-unlock: #4ade9c;
+  --status-boot: #6cb6ff;
+  --status-shutdown: #b8b8c2;
+  --status-sleep: #b9a6ff;
+  --status-resume: #5eead4;
+
+  // 警示提示底 / 边框
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.28);
+
+  // 键盘焦点环
+  --focus-ring: rgba(26, 184, 147, 0.65);
+
+  // 图表配色
+  --chart-primary: #10a37f;
+  --chart-blue: #4cc2ff;
+  --chart-purple: #9e8cff;
+  --chart-orange: #fbbf24;
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-axis: rgba(255, 255, 255, 0.6);
+  --chart-line: rgba(255, 255, 255, 0.1);
+  --chart-pointer: rgba(255, 255, 255, 0.18);
+  --chart-tooltip-bg: rgba(38, 38, 40, 0.96);
+  --chart-tooltip-border: rgba(255, 255, 255, 0.1);
+  --chart-tooltip-text: #ececec;
+  // 图表面积填充（暗色略提亮）
+  --chart-area-blue: rgba(76, 194, 255, 0.22);
+  --chart-area-purple: rgba(158, 140, 255, 0.22);
+  --chart-area-primary: rgba(26, 184, 147, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Microsoft YaHei UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 3px;
+
+  &:hover {
+    background: var(--text-secondary);
+  }
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+}
+
+// 键盘导航可见焦点（鼠标点击不触发，不影响现有 outline: none 的默认表现）
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+button {
+  cursor: pointer;
+}
+
+// =============================================================
+// 基础控件（对应 WeFlow .btn / .switch / .card）
+// =============================================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease,
+    transform 0.1s ease;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &-primary {
+    background: var(--primary-strong);
+    color: var(--on-primary);
+    box-shadow: 0 6px 18px rgba(var(--primary-rgb), 0.22);
+
+    &:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+  }
+
+  &-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+
+    &:hover:not(:disabled) {
+      background: var(--bg-hover);
+    }
+  }
+
+  &-ghost {
+    background: transparent;
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+
+    &:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+  }
+
+  &-danger {
+    background: rgba(var(--danger-rgb), 0.12);
+    border-color: rgba(var(--danger-rgb), 0.28);
+    color: var(--danger-text);
+
+    &:hover:not(:disabled) {
+      background: rgba(var(--danger-rgb), 0.2);
+    }
+  }
+
+  &-sm {
+    padding: 6px 11px;
+    font-size: 12.5px;
+    border-radius: 7px;
+  }
+
+  &-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+  }
+}
+
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  box-shadow: 0 1px 0 var(--glass-highlight) inset, var(--card-shadow);
+  padding: 16px;
+}
+
+.input,
+.select {
+  height: 34px;
+  padding: 0 11px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 13px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  &:focus {
+    border-color: rgba(var(--primary-rgb), 0.55);
+    background: var(--input-bg-focus);
+  }
+}
+
+.select {
+  appearance: none;
+  padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-tertiary) 50%),
+    linear-gradient(135deg, var(--text-tertiary) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 14px, calc(100% - 10px) 14px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+
+  option {
+    background: var(--bg-secondary-solid);
+    color: var(--text-primary);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  > label,
+  .field-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .switch-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    transition: 0.25s;
+
+    &::before {
+      position: absolute;
+      content: '';
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      bottom: 2px;
+      background: var(--text-tertiary);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: 0.25s;
+    }
+  }
+
+  input:checked + .switch-slider {
+    background: var(--primary);
+    border-color: var(--primary);
+
+    &::before {
+      transform: translateX(20px);
+      background: #fff;
+    }
+  }
+
+  input:disabled + .switch-slider {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--seg-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+
+  button {
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 12.5px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: var(--text-primary);
+    }
+
+    &.active {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      box-shadow: 0 1px 0 var(--glass-highlight) inset;
+    }
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.16s ease;
+}
+
+.modal {
+  width: 440px;
+  max-width: calc(100vw - 48px);
+  background: var(--modal-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--modal-shadow);
+  overflow: hidden;
+  animation: modal-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &-header {
+    padding: 18px 20px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &-body {
+    padding: 12px 20px 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  &-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-color);
+  }
+}
+
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 4000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 220px;
+  max-width: 380px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--toast-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  animation: toast-in 0.2s ease;
+
+  &.ok {
+    border-color: rgba(var(--primary-rgb), 0.4);
+  }
+
+  &.error {
+    border-color: rgba(var(--danger-rgb), 0.45);
+    color: var(--danger-text);
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 12px;
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// 降低动效偏好：仅压缩 CSS 动画/过渡时长，ECharts 的 canvas 动画由 JS 驱动，不受影响
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
