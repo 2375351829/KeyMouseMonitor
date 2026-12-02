@@ -7,6 +7,8 @@
 ![Electron](https://img.shields.io/badge/Electron-43-47848F)
 ![React](https://img.shields.io/badge/React-19-61DAFB)
 
+> 仓库地址：[GitHub](https://github.com/2375351829/KeyMouseMonitor) ｜ [Gitee](https://gitee.com/lfzy/KeyMouseMonitor)
+
 ## 简介
 
 KeyMouseMonitor（键鼠监控）用于回答一个很具体的问题：**我每天到底把时间花在了哪些操作上？**
